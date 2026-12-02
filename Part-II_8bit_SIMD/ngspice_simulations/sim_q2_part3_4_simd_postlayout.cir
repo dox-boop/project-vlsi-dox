@@ -1,0 +1,183 @@
+* ============================================================================
+* Part-II, Q3 & Q4: Post-Layout Simulation of 8-bit SIMD-Reconfigurable Adder
+* vs. Baseline Direct 8-bit CLA Adder (Delay Penalty, 10-Cycle Power Penalty, EDP)
+* Student: Daksh Bhardwaj (2025102066)
+* ============================================================================
+.include "TSMC_180nm.txt"
+.include "postlayout_simd.sp"
+
+.global gnd
+
+* Separate 1.8V supplies to measure independent dynamic power of each 8-bit adder
+VDD_base  vdd_base  gnd 1.8
+VDD_simd0 vdd_simd0 gnd 1.8
+VDD_simd1 vdd_simd1 gnd 1.8
+VDD_cg    vdd_cg    gnd 1.8
+
+* ============================================================================
+* TEST 1 (Q2 & Q3): Carry-Gating Cell Post-Layout Verification
+* ============================================================================
+V_cout0 cout0_t gnd PULSE(0 1.8 0.5n 40p 40p 0.96n 2.0n)
+V_mode  mode_t  gnd PWL(0 0 3.95n 0 4.0n 1.8 8n 1.8)
+X_cg_dut cout0_t mode_t cin1_t vdd_cg gnd CARRY_GATE_POST
+
+* ============================================================================
+* TEST 2 (Q3 & Q4a): Worst-Case Carry Propagation Delay (A = 0xFF, B = 0x00)
+*   Cin,0 toggles 0 -> 1 at 2.0ns and 1 -> 0 at 5.0ns
+*   Compare:
+*     1) Baseline Direct 8-bit CLA (X_base_cp)
+*     2) SIMD-Reconfigurable 8-bit CLA in 8-bit Mode (SIMD_MODE = 0, X_simd0_cp)
+*     3) SIMD-Reconfigurable 8-bit CLA in Dual 4-bit Mode (SIMD_MODE = 1, X_simd1_cp)
+*        In Dual 4-bit Mode, also toggle A4 (0 -> 1 at 2.0ns) while A7..A5=111, B7..B4=0000
+*        so both lower 4-bit CLA_0 and upper 4-bit CLA_1 exercise their 4-bit critical path!
+* ============================================================================
+V_one  v_one  gnd 1.8
+V_zero v_zero gnd 0
+V_cin_cp cin_cp gnd PWL(0 0 1.975n 0 2.025n 1.8 4.975n 1.8 5.025n 0 8n 0)
+
+* 2A. Baseline Direct 8-bit CLA (A = 0xFF, B = 0x00, Cin = cin_cp)
+X_base_cp
++ v_one v_one v_one v_one v_one v_one v_one v_one
++ v_zero v_zero v_zero v_zero v_zero v_zero v_zero v_zero
++ cin_cp
++ sb0 sb1 sb2 sb3 sb4 sb5 sb6 sb7 cout_b c4_b
++ vdd_cg gnd CLA8_BASE_POST
+
+* 2B. SIMD 8-bit CLA in 8-bit Mode (SIMD_MODE = 0: A = 0xFF, B = 0x00, Cin = cin_cp)
+X_simd0_cp
++ v_one v_one v_one v_one v_one v_one v_one v_one
++ v_zero v_zero v_zero v_zero v_zero v_zero v_zero v_zero
++ cin_cp v_zero
++ sm0_0 sm0_1 sm0_2 sm0_3 sm0_4 sm0_5 sm0_6 sm0_7 cout_m0 cout0_m0 cin1_m0
++ vdd_cg gnd CLA8_SIMD_POST
+
+* 2C. SIMD 8-bit CLA in Dual 4-bit Mode (SIMD_MODE = 1: Cin = cin_cp, B4 = cin_cp)
+X_simd1_cp
++ v_one v_one v_one v_one v_one v_one v_one v_one
++ v_zero v_zero v_zero v_zero cin_cp v_zero v_zero v_zero
++ cin_cp v_one
++ sm1_0 sm1_1 sm1_2 sm1_3 sm1_4 sm1_5 sm1_6 sm1_7 cout_m1 cout0_m1 cin1_m1
++ vdd_cg gnd CLA8_SIMD_POST
+
+* ============================================================================
+* TEST 3 (Q4b & Q4c): 10-Clock-Cycle Dynamic Power Analysis at f_max
+*   Identical input switching activity across 10 cycles (T_clk = 1.0ns, 0 to 10ns)
+*   comparing P_baseline, P_SIMD,mode0, and P_SIMD,mode1
+* ============================================================================
+* Switching inputs at f_max (1.0 GHzperiod = 1.0ns, toggling every cycle)
+Va_sw  a_sw  gnd PULSE(0 1.8 0.2n 40p 40p 0.46n 1.0n)
+Vb_sw  b_sw  gnd PULSE(1.8 0 0.2n 40p 40p 0.96n 2.0n)
+Vci_sw ci_sw gnd PULSE(0 1.8 0.5n 40p 40p 0.46n 1.0n)
+
+* 3A. Baseline Direct 8-bit CLA Power Instance (VDD_base)
+X_base_pwr
++ v_one a_sw v_one a_sw v_one a_sw v_one a_sw
++ b_sw v_zero b_sw v_zero b_sw v_zero b_sw v_zero
++ ci_sw
++ pb0 pb1 pb2 pb3 pb4 pb5 pb6 pb7 pcout_b pc4_b
++ vdd_base gnd CLA8_BASE_POST
+
+* 3B. SIMD 8-bit CLA Mode 0 Power Instance (VDD_simd0)
+X_simd0_pwr
++ v_one a_sw v_one a_sw v_one a_sw v_one a_sw
++ b_sw v_zero b_sw v_zero b_sw v_zero b_sw v_zero
++ ci_sw v_zero
++ pm0_0 pm0_1 pm0_2 pm0_3 pm0_4 pm0_5 pm0_6 pm0_7 pcout_m0 pcout0_m0 pcin1_m0
++ vdd_simd0 gnd CLA8_SIMD_POST
+
+* 3C. SIMD 8-bit CLA Mode 1 Power Instance (VDD_simd1)
+X_simd1_pwr
++ v_one a_sw v_one a_sw v_one a_sw v_one a_sw
++ b_sw v_zero b_sw v_zero b_sw v_zero b_sw v_zero
++ ci_sw v_one
++ pm1_0 pm1_1 pm1_2 pm1_3 pm1_4 pm1_5 pm1_6 pm1_7 pcout_m1 pcout0_m1 pcin1_m1
++ vdd_simd1 gnd CLA8_SIMD_POST
+
+.tran 5p 10n
+
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set color2 = red
+set color3 = blue
+set color4 = darkgreen
+set color5 = magenta
+set color6 = orange
+
+run
+
+* Q3 & Q4(a): Measure Post-Layout Propagation Delays from Cin,0 -> S7 (and S3)
+* Rising Cin,0 (0 -> 1 at 2.0ns): S7 falls (1 -> 0) and Cout rises (0 -> 1)
+meas tran tpd_base_s7_hl  TRIG v(cin_cp) val=0.9 rise=1 TARG v(sb7)    val=0.9 fall=1
+meas tran tpd_simd0_s7_hl TRIG v(cin_cp) val=0.9 rise=1 TARG v(sm0_7)  val=0.9 fall=1
+meas tran tpd_simd1_s3_hl TRIG v(cin_cp) val=0.9 rise=1 TARG v(sm1_3)  val=0.9 fall=1
+meas tran tpd_simd1_s7_hl TRIG v(cin_cp) val=0.9 rise=1 TARG v(sm1_7)  val=0.9 fall=1
+
+meas tran tpd_base_co_lh  TRIG v(cin_cp) val=0.9 rise=1 TARG v(cout_b)  val=0.9 rise=1
+meas tran tpd_simd0_co_lh TRIG v(cin_cp) val=0.9 rise=1 TARG v(cout_m0) val=0.9 rise=1
+
+* Falling Cin,0 (1 -> 0 at 5.0ns): S7 rises (0 -> 1) and Cout falls (1 -> 0)
+meas tran tpd_base_s7_lh  TRIG v(cin_cp) val=0.9 fall=1 TARG v(sb7)    val=0.9 rise=1
+meas tran tpd_simd0_s7_lh TRIG v(cin_cp) val=0.9 fall=1 TARG v(sm0_7)  val=0.9 rise=1
+meas tran tpd_simd1_s3_lh TRIG v(cin_cp) val=0.9 fall=1 TARG v(sm1_3)  val=0.9 rise=1
+meas tran tpd_simd1_s7_lh TRIG v(cin_cp) val=0.9 fall=1 TARG v(sm1_7)  val=0.9 rise=1
+
+* Compute Q4(a) Delay Penalty (in picoseconds and percentage)
+let delta_tpd_ps = (tpd_simd0_s7_hl - tpd_base_s7_hl) * 1e12
+let delay_penalty_pct = ((tpd_simd0_s7_hl - tpd_base_s7_hl) / tpd_base_s7_hl) * 100
+
+echo "=== PART-II Q3 & Q4(a): POST-LAYOUT DELAY PENALTY RESULTS ==="
+print tpd_base_s7_hl tpd_simd0_s7_hl tpd_simd1_s3_hl tpd_simd1_s7_hl
+print tpd_base_co_lh tpd_simd0_co_lh
+print tpd_base_s7_lh tpd_simd0_s7_lh tpd_simd1_s3_lh tpd_simd1_s7_lh
+print delta_tpd_ps delay_penalty_pct
+
+* Q4(b): Measure Average Power over 10 Clock Cycles (0ns to 10ns)
+meas tran iavg_base  AVG i(VDD_base)  FROM=0n TO=10n
+meas tran iavg_simd0 AVG i(VDD_simd0) FROM=0n TO=10n
+meas tran iavg_simd1 AVG i(VDD_simd1) FROM=0n TO=10n
+
+let P_baseline   = -1.8 * iavg_base
+let P_SIMD_mode0 = -1.8 * iavg_simd0
+let P_SIMD_mode1 = -1.8 * iavg_simd1
+let power_penalty_pct = ((P_SIMD_mode0 - P_baseline) / P_baseline) * 100
+
+echo "=== PART-II Q4(b): 10-CYCLE AVERAGE POWER & POWER PENALTY ==="
+print P_baseline P_SIMD_mode0 P_SIMD_mode1 power_penalty_pct
+
+* Q4(c): Compute Energy-Delay Product (EDP = P_avg * t_pd^2)
+let EDP_baseline   = P_baseline   * (tpd_base_s7_hl^2)
+let EDP_SIMD_mode0 = P_SIMD_mode0 * (tpd_simd0_s7_hl^2)
+let EDP_SIMD_mode1 = P_SIMD_mode1 * (tpd_simd1_s3_hl^2)
+let edp_penalty_pct = ((EDP_SIMD_mode0 - EDP_baseline) / EDP_baseline) * 100
+
+echo "=== PART-II Q4(c): ENERGY-DELAY PRODUCT (EDP) ==="
+print EDP_baseline EDP_SIMD_mode0 EDP_SIMD_mode1 edp_penalty_pct
+
+* Plot 1: Carry-Gating Cell Post-Layout Waveform
+set curplottitle="Daksh-2025102066-Q2-Part2-CarryGate-PostLayout"
+plot v(mode_t)+4 v(cout0_t)+2 v(cin1_t)
+hardcopy ../plots/q2_p2_carry_gate.eps v(mode_t)+4 v(cout0_t)+2 v(cin1_t)
+
+* Plot 2: Q3 Mode 0 vs Mode 1 Critical Path Waveforms
+set curplottitle="Daksh-2025102066-Q2-Part3-SIMD-Mode0-vs-Mode1"
+plot v(cin_cp)+8 v(sm0_3)+6 v(sm0_7)+4 v(sm1_3)+2 v(sm1_7)
+hardcopy ../plots/q2_p3_simd_modes.eps v(cin_cp)+8 v(sm0_3)+6 v(sm0_7)+4 v(sm1_3)+2 v(sm1_7)
+
+* Plot 3: Q4(a) Baseline vs SIMD Mode 0 Critical Path Delay Comparison (Cin,0 -> S7)
+set curplottitle="Daksh-2025102066-Q2-Part4a-Delay-Penalty-S7"
+plot v(cin_cp)+6 v(c4_b)+4 v(cin1_m0)+2 v(sb7) v(sm0_7)
+hardcopy ../plots/q2_p4a_delay_penalty.eps v(cin_cp)+6 v(c4_b)+4 v(cin1_m0)+2 v(sb7) v(sm0_7)
+
+* Plot 4: Q4(b) 10-Cycle Dynamic Power Waveforms
+let p_base_mw  = -1.8 * i(VDD_base) * 1e3
+let p_simd0_mw = -1.8 * i(VDD_simd0) * 1e3
+set curplottitle="Daksh-2025102066-Q2-Part4b-10Cycle-Power"
+plot p_base_mw+4 p_simd0_mw
+hardcopy ../plots/q2_p4b_power_10cycles.eps p_base_mw+4 p_simd0_mw
+
+* quit (left open so plots display in interactive mode)
+.endc
+.end
+
