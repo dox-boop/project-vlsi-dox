@@ -3,8 +3,6 @@
 EC2.201 VLSI Design (Monsoon 2026), IIIT Hyderabad  
 Daksh Bhardwaj (2025102066)
 
-Report: [Daksh_Bhardwaj_2025102066.pdf](Report/Daksh_Bhardwaj_2025102066.pdf)
-
 ## Contents
 
 - `Part-I_4bit_CLA/`: TSMC 180nm Magic layouts (2 metal layers: Metal-1, Metal-2), extracted SPICE netlists, and NGSPICE testbenches for the 4-bit registered CLA (470 transistors, 0 DRC errors).
