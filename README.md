@@ -9,7 +9,7 @@ Report: [Daksh_Bhardwaj_2025102066.pdf](Report/Daksh_Bhardwaj_2025102066.pdf)
 
 - `Part-I_4bit_CLA/`: TSMC 180nm Magic layouts, extracted SPICE netlists, and NGSPICE testbenches for the 4-bit registered CLA (470 transistors, 0 DRC errors).
 - `Part-II_8bit_SIMD/`: Magic layouts, extracted SPICE netlists, and NGSPICE simulations for the 8-bit SIMD-reconfigurable CLA (328 transistors, 0 DRC errors) and 5T transmission-gate carry switch check.
-- `Part-III_Verilog_FPGA/`: Verilog RTL, testbenches, Boolean Board (`xc7s50csga324-1`) constraints, Vivado Tcl scripts, Vivado reports/bitstream, and Keysight EDUX1052A DSO captures.
+- `Part-III_Verilog_FPGA/`: Verilog RTL, testbenches, Boolean Board (`xc7s50csga324-1`) constraints, Vivado Tcl scripts, Vivado reports/bitstream, and Keysight EDUX1052A DSO captures (50 MHz, 1 GSa/s).
 - `Report/`: Final compiled PDF report.
 
 ## Summary of results
