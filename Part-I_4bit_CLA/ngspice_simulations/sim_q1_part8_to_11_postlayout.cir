@@ -1,0 +1,124 @@
+* ============================================================================
+* Part-I, Q8, Q9, Q10, Q11: Full Post-Layout 4-bit CLA Simulation,
+* Critical Path Delay, Maximum Clock Frequency (f_max), and Power/PDP Analysis
+* Student: Daksh Bhardwaj (2025102066)
+* ============================================================================
+.include "TSMC_180nm.txt"
+.include "postlayout_blocks.sp"
+
+.global gnd
+
+* Separate VDD supplies for Combinational Core vs Registered Full Circuit
+VDD_cp  vdd_cp  gnd 1.8
+VDD_reg vdd_reg gnd 1.8
+
+* ============================================================================
+* PART 1 (Q9): Post-Layout Critical Path Delay Measurement (CLA4_CORE_POST)
+*              A = 1111_2, B = 0000_2, C0 toggling 0 -> 1 at 2ns, 1 -> 0 at 5ns
+* ============================================================================
+Va0_cp a0_cp gnd 1.8
+Va1_cp a1_cp gnd 1.8
+Va2_cp a2_cp gnd 1.8
+Va3_cp a3_cp gnd 1.8
+Vb0_cp b0_cp gnd 0
+Vb1_cp b1_cp gnd 0
+Vb2_cp b2_cp gnd 0
+Vb3_cp b3_cp gnd 0
+Vc0_cp c0_cp gnd PWL(0 0 1.975n 0 2.025n 1.8 4.975n 1.8 5.025n 0 8n 0)
+
+X_cla4_cp a0_cp a1_cp a2_cp a3_cp b0_cp b1_cp b2_cp b3_cp c0_cp
++ s0_cp s1_cp s2_cp s3_cp c4_cp vdd_cp gnd CLA4_CORE_POST
+
+* ============================================================================
+* PART 2 (Q8, Q10, Q11): Post-Layout Full Registered 4-bit CLA (CLA4_REG_POST)
+*   Operated at f_max = 1.0 GHz (T_clk = 1.0 ns) across 8 clock cycles:
+*   Rising clock edges at 0.5ns, 1.5ns, 2.5ns, 3.5ns, 4.5ns, 5.5ns, 6.5ns, 7.5ns
+*     Edge 1 (0.5ns, out at 1.5ns): A=0011 (3),  B=0101 (5), Cin=0 -> Sum=1000 (8),  Cout=0
+*     Edge 2 (1.5ns, out at 2.5ns): A=1111 (15), B=0001 (1), Cin=0 -> Sum=0000 (0),  Cout=1
+*     Edge 3 (2.5ns, out at 3.5ns): A=1010 (10), B=0101 (5), Cin=0 -> Sum=1111 (15), Cout=0
+*     Edge 4 (3.5ns, out at 4.5ns): A=1111 (15), B=0000 (0), Cin=1 -> Sum=0000 (0),  Cout=1
+*     Edge 5 (4.5ns, out at 5.5ns): A=1111 (15), B=1111 (15),Cin=1 -> Sum=1111 (15), Cout=1
+*     Edge 6 (5.5ns, out at 6.5ns): A=0110 (6),  B=1011 (11),Cin=1 -> Sum=0010 (2),  Cout=1
+* ============================================================================
+Vclk clk gnd PULSE(0 1.8 0.5n 40p 40p 0.46n 1.0n)
+
+Va0 a0_in gnd PWL(0 1.8 2.1n 1.8 2.14n 0   3.1n 0   3.14n 1.8 5.1n 1.8 5.14n 0   8n 0)
+Va1 a1_in gnd PWL(0 1.8 8n 1.8)
+Va2 a2_in gnd PWL(0 0   1.1n 0   1.14n 1.8 2.1n 1.8 2.14n 0   3.1n 0   3.14n 1.8 8n 1.8)
+Va3 a3_in gnd PWL(0 0   1.1n 0   1.14n 1.8 5.1n 1.8 5.14n 0   8n 0)
+
+Vb0 b0_in gnd PWL(0 1.8 3.1n 1.8 3.14n 0   4.1n 0   4.14n 1.8 8n 1.8)
+Vb1 b1_in gnd PWL(0 0   4.1n 0   4.14n 1.8 8n 1.8)
+Vb2 b2_in gnd PWL(0 1.8 1.1n 1.8 1.14n 0   2.1n 0   2.14n 1.8 3.1n 1.8 3.14n 0   4.1n 0   4.14n 1.8 5.1n 1.8 5.14n 0 8n 0)
+Vb3 b3_in gnd PWL(0 0   4.1n 0   4.14n 1.8 8n 1.8)
+
+Vcin cin_in gnd PWL(0 0 3.1n 0 3.14n 1.8 8n 1.8)
+
+X_cla4_reg clk a0_in a1_in a2_in a3_in b0_in b1_in b2_in b3_in cin_in
++ sum0 sum1 sum2 sum3 cout vdd_reg gnd CLA4_REG_POST
+
+.tran 5p 8n
+
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set color2 = red
+set color3 = blue
+set color4 = darkgreen
+set color5 = magenta
+set color6 = orange
+
+run
+
+* Q9: Measure Post-Layout Critical Path Delay across S0..S3 and C4
+meas tran post_s0_hl TRIG v(c0_cp) val=0.9 rise=1 TARG v(s0_cp) val=0.9 fall=1
+meas tran post_s1_hl TRIG v(c0_cp) val=0.9 rise=1 TARG v(s1_cp) val=0.9 fall=1
+meas tran post_s2_hl TRIG v(c0_cp) val=0.9 rise=1 TARG v(s2_cp) val=0.9 fall=1
+meas tran post_s3_hl TRIG v(c0_cp) val=0.9 rise=1 TARG v(s3_cp) val=0.9 fall=1
+meas tran post_c4_lh TRIG v(c0_cp) val=0.9 rise=1 TARG v(c4_cp) val=0.9 rise=1
+
+meas tran post_s0_lh TRIG v(c0_cp) val=0.9 fall=1 TARG v(s0_cp) val=0.9 rise=1
+meas tran post_s1_lh TRIG v(c0_cp) val=0.9 fall=1 TARG v(s1_cp) val=0.9 rise=1
+meas tran post_s2_lh TRIG v(c0_cp) val=0.9 fall=1 TARG v(s2_cp) val=0.9 rise=1
+meas tran post_s3_lh TRIG v(c0_cp) val=0.9 fall=1 TARG v(s3_cp) val=0.9 rise=1
+meas tran post_c4_hl TRIG v(c0_cp) val=0.9 fall=1 TARG v(c4_cp) val=0.9 fall=1
+
+echo "=== Q9: POST-LAYOUT CRITICAL PATH DELAYS ==="
+print post_s0_hl post_s1_hl post_s2_hl post_s3_hl post_c4_lh
+print post_s0_lh post_s1_lh post_s2_lh post_s3_lh post_c4_hl
+
+* Q11: Measure Post-Layout Average Dynamic Power & PDP at f_max (1.0 GHz)
+* Average supply current from VDD_reg over 6 active clock cycles (1.0ns to 7.0ns)
+meas tran iavg_reg AVG i(VDD_reg) FROM=1.0n TO=7.0n
+meas tran iavg_cp  AVG i(VDD_cp)  FROM=1.0n TO=7.0n
+let pavg_reg = -1.8 * iavg_reg
+let pavg_cp  = -1.8 * iavg_cp
+let pdp_reg_rise = pavg_reg * post_s3_hl
+let pdp_reg_max  = pavg_reg * post_c4_hl
+let pdp_cp_rise  = pavg_cp  * post_s3_hl
+let pdp_cp_max   = pavg_cp  * post_c4_hl
+
+echo "=== Q11: POST-LAYOUT POWER & PDP ==="
+print pavg_reg pavg_cp pdp_reg_rise pdp_reg_max pdp_cp_rise pdp_cp_max
+
+* Plot Q8/Q10: Full Registered 4-bit CLA Post-Layout Operation at f_max = 1.0 GHz
+set curplottitle="Daksh-2025102066-Q1-Part8-10-PostLayout-Full-CLA"
+plot v(clk)+10 v(sum0)+8 v(sum1)+6 v(sum2)+4 v(sum3)+2 v(cout)
+hardcopy ../plots/q1_p8_post_full_cla.eps v(clk)+10 v(sum0)+8 v(sum1)+6 v(sum2)+4 v(sum3)+2 v(cout)
+
+* Plot Q9: Post-Layout Critical Path Delay Waveform
+set curplottitle="Daksh-2025102066-Q1-Part9-PostLayout-CritPath"
+plot v(c0_cp)+10 v(s0_cp)+8 v(s1_cp)+6 v(s2_cp)+4 v(s3_cp)+2 v(c4_cp)
+hardcopy ../plots/q1_p9_post_critpath.eps v(c0_cp)+10 v(s0_cp)+8 v(s1_cp)+6 v(s2_cp)+4 v(s3_cp)+2 v(c4_cp)
+
+* Plot Q11: Post-Layout Instantaneous Dynamic Power Waveform (-1.8V * I(VDD_reg))
+let p_inst_mw = -1.8 * i(VDD_reg) * 1e3
+set curplottitle="Daksh-2025102066-Q1-Part11-PostLayout-Power"
+plot p_inst_mw
+hardcopy ../plots/q1_p11_post_power.eps p_inst_mw
+
+* quit (left open so plots display in interactive mode)
+.endc
+.end
+

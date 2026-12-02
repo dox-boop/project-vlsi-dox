@@ -1,0 +1,108 @@
+* ============================================================================
+* Part-I, Q4: D-Flip-Flop Characterization (t_setup, t_hold, t_clk_to_Q)
+* Student: Daksh Bhardwaj (2025102066)
+* ============================================================================
+.include "TSMC_180nm.txt"
+.include "cla_blocks.sp"
+
+.global gnd
+VDD vdd gnd 1.8
+
+.param T_CLK_EDGE = 2.5n
+.param T_SETUP    = 100p
+.param T_HOLD     = 100p
+
+* Clock with initialization pulse at 0.5ns (to latch D=0 -> Q=0),
+* test rising edge 1 at 2.5ns (50% VDD at 2.500ns),
+* and test rising edge 2 at 5.0ns (50% VDD at 5.000ns)
+Vclk clk gnd PWL(
++ 0      0
++ 0.475n 0   0.525n 1.8
++ 1.225n 1.8 1.275n 0
++ 2.475n 0   2.525n 1.8
++ 3.725n 1.8 3.775n 0
++ 4.975n 0   5.025n 1.8
++ 6.5n   1.8)
+
+* Test Circuit 1: Nominal DFF for t_clk_to_Q (0->1 at 2.5ns, 1->0 at 5.0ns)
+Vd_nom d_nom gnd PWL(0 0 1.5n 0 1.55n 1.8 4.0n 1.8 4.05n 0 6.5n 0)
+X_dff_nom d_nom clk q_nom vdd gnd DFF
+X_ld_nom  q_nom q_nom_ld vdd gnd INV
+
+* Test Circuit 2: Setup Time Characterization (D rises at T_CLK_EDGE - T_SETUP)
+Vd_su d_su gnd PWL(0 0 {T_CLK_EDGE - T_SETUP - 25p} 0 {T_CLK_EDGE - T_SETUP + 25p} 1.8 6.5n 1.8)
+X_dff_su d_su clk q_su vdd gnd DFF
+X_ld_su  q_su q_su_ld vdd gnd INV
+
+* Test Circuit 3: Hold Time Characterization (D rises at 1.5ns, then falls at T_CLK_EDGE + T_HOLD)
+Vd_hd d_hd gnd PWL(0 0 1.475n 0 1.525n 1.8 {T_CLK_EDGE + T_HOLD - 25p} 1.8 {T_CLK_EDGE + T_HOLD + 25p} 0 6.5n 0)
+X_dff_hd d_hd clk q_hd vdd gnd DFF
+X_ld_hd  q_hd q_hd_ld vdd gnd INV
+
+.tran 1p 6.5n
+
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set color2 = red
+set color3 = blue
+set color4 = darkgreen
+set color5 = magenta
+
+* 1. Nominal Run for Clock-to-Q delay (LH at 2.5ns and HL at 5.0ns)
+run
+meas tran tc2q_lh TRIG v(clk) val=0.9 rise=2 TARG v(q_nom) val=0.9 rise=1
+meas tran tc2q_hl TRIG v(clk) val=0.9 rise=3 TARG v(q_nom) val=0.9 fall=1 TD=4.5n
+let tc2q_avg = (tc2q_lh + tc2q_hl)/2
+echo "=== NOMINAL CLK-TO-Q DELAY ==="
+print tc2q_lh tc2q_hl tc2q_avg
+
+set curplottitle="Daksh-2025102066-Q1-Part4-DFF-Clk2Q"
+plot v(clk)+4 v(d_nom)+2 v(q_nom)
+hardcopy ../plots/q1_p4_dff_clk2q.eps v(clk)+4 v(d_nom)+2 v(q_nom)
+
+* 2. Sweep T_SETUP (from 120ps down to 40ps) to find Setup Time
+echo "=== SETUP TIME SWEEP ==="
+foreach tsu 120p 100p 80p 70p 65p 62p 60p 58p 55p 50p
+    alterparam T_SETUP = $tsu
+    reset
+    run
+    meas tran tsu_actual TRIG v(d_su) val=0.9 rise=1 TARG v(clk) val=0.9 rise=2
+    meas tran tc2q_su    TRIG v(clk)  val=0.9 rise=2 TARG v(q_su) val=0.9 rise=1 FROM=2.4n TO=3.5n
+    meas tran q_captured FIND v(q_su) AT=3.2n
+    echo "T_SETUP_PARAM = $tsu"
+    print tsu_actual tc2q_su q_captured
+end
+
+* Save Setup Time plot at valid minimum setup time (62ps)
+alterparam T_SETUP = 62p
+reset
+run
+set curplottitle="Daksh-2025102066-Q1-Part4-DFF-SetupTime"
+plot v(clk)+4 v(d_su)+2 v(q_su)
+hardcopy ../plots/q1_p4_dff_setup.eps v(clk)+4 v(d_su)+2 v(q_su)
+
+* 3. Sweep T_HOLD (from 40ps down to -70ps) to find Hold Time
+echo "=== HOLD TIME SWEEP ==="
+foreach thd 40p 20p 0p -20p -40p -50p -55p -58p -60p -62p -65p -70p
+    alterparam T_HOLD = $thd
+    reset
+    run
+    meas tran thd_actual TRIG v(clk) val=0.9 rise=2 TARG v(d_hd) val=0.9 fall=1
+    meas tran q_held     FIND v(q_hd) AT=3.2n
+    echo "T_HOLD_PARAM = $thd"
+    print thd_actual q_held
+end
+
+* Save Hold Time plot at T_HOLD = 0ps (zero hold time margin)
+alterparam T_HOLD = 0p
+reset
+run
+set curplottitle="Daksh-2025102066-Q1-Part4-DFF-HoldTime"
+plot v(clk)+4 v(d_hd)+2 v(q_hd)
+hardcopy ../plots/q1_p4_dff_hold.eps v(clk)+4 v(d_hd)+2 v(q_hd)
+
+* quit (left open so plots display in interactive mode)
+.endc
+.end

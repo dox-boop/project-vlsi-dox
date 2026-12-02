@@ -1,0 +1,100 @@
+* ============================================================================
+* Part-I, Q5: Post-Layout Simulation of Individual Extracted Blocks
+* Student: Daksh Bhardwaj (2025102066)
+* ============================================================================
+.include "TSMC_180nm.txt"
+.include "postlayout_blocks.sp"
+
+.global gnd
+VDD vdd gnd 1.8
+
+* 1. Post-Layout PG_CELL
+Va_pg a_pg gnd PULSE(0 1.8 2n 50p 50p 2n 4n)
+Vb_pg b_pg gnd PULSE(0 1.8 1n 50p 50p 1n 2n)
+X_pg_post a_pg b_pg p_pg g_pg vdd gnd PG_CELL_POST
+X_ld_p p_pg p_pg_ld vdd gnd INV_POST
+X_ld_g g_pg g_pg_ld vdd gnd INV_POST
+
+* 2. Post-Layout SUM_CELL
+Vp_sum p_sum gnd PULSE(0 1.8 2n 50p 50p 2n 4n)
+Vc_sum c_sum gnd PULSE(0 1.8 1n 50p 50p 1n 2n)
+X_sum_post p_sum c_sum s_sum vdd gnd SUM_CELL_POST
+X_ld_s s_sum s_sum_ld vdd gnd INV_POST
+
+* 3. Post-Layout CLA_GEN
+Vp0 p0_c gnd PWL(0 1.8 3.95n 1.8 4.0n 0 8n 0)
+Vp1 p1_c gnd PWL(0 1.8 3.95n 1.8 4.0n 0 5.95n 0 6.0n 1.8 8n 1.8)
+Vp2 p2_c gnd PWL(0 1.8 3.95n 1.8 4.0n 0 5.95n 0 6.0n 1.8 8n 1.8)
+Vp3 p3_c gnd PWL(0 1.8 3.95n 1.8 4.0n 0 5.95n 0 6.0n 1.8 8n 1.8)
+Vg0 g0_c gnd PWL(0 0 3.95n 0 4.0n 1.8 8n 1.8)
+Vg1 g1_c gnd 0
+Vg2 g2_c gnd 0
+Vg3 g3_c gnd 0
+Vc0 c0_c gnd PWL(0 0 1.95n 0 2.0n 1.8 3.95n 1.8 4.0n 0 8n 0)
+
+X_cla_post p0_c p1_c p2_c p3_c g0_c g1_c g2_c g3_c c0_c c1_c c2_c c3_c c4_c vdd gnd CLA_GEN_POST
+X_ld_c1 c1_c c1_ld vdd gnd INV_POST
+X_ld_c2 c2_c c2_ld vdd gnd INV_POST
+X_ld_c3 c3_c c3_ld vdd gnd INV_POST
+X_ld_c4 c4_c c4_ld vdd gnd INV_POST
+
+* 4. Post-Layout DFF
+Vclk_dff clk_dff gnd PWL(0 0 0.475n 0 0.525n 1.8 1.225n 1.8 1.275n 0 2.475n 0 2.525n 1.8 3.725n 1.8 3.775n 0 4.975n 0 5.025n 1.8 7n 1.8)
+Vd_dff   d_dff   gnd PWL(0 0 1.5n 0 1.55n 1.8 4.0n 1.8 4.05n 0 7n 0)
+X_dff_post d_dff clk_dff q_dff vdd gnd DFF_POST
+X_ld_dff   q_dff q_dff_ld vdd gnd INV_POST
+
+.tran 5p 8n
+
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set color2 = red
+set color3 = blue
+set color4 = darkgreen
+set color5 = magenta
+set color6 = orange
+
+run
+
+meas tran post_pg_p_lh  TRIG v(b_pg)  val=0.9 rise=1 TARG v(p_pg)  val=0.9 rise=1
+meas tran post_pg_p_hl  TRIG v(b_pg)  val=0.9 rise=2 TARG v(p_pg)  val=0.9 fall=1 TD=2.8n
+meas tran post_pg_g_lh  TRIG v(b_pg)  val=0.9 rise=2 TARG v(g_pg)  val=0.9 rise=1
+meas tran post_pg_g_hl  TRIG v(b_pg)  val=0.9 fall=2 TARG v(g_pg)  val=0.9 fall=1
+meas tran post_sum_lh   TRIG v(c_sum) val=0.9 rise=1 TARG v(s_sum) val=0.9 rise=1
+meas tran post_sum_hl   TRIG v(c_sum) val=0.9 rise=2 TARG v(s_sum) val=0.9 fall=2
+meas tran post_cla_c1_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c1_c)  val=0.9 rise=1
+meas tran post_cla_c2_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c2_c)  val=0.9 rise=1
+meas tran post_cla_c3_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c3_c)  val=0.9 rise=1
+meas tran post_cla_c4_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c4_c)  val=0.9 rise=1
+meas tran post_cla_c4_hl TRIG v(c0_c) val=0.9 fall=1 TARG v(c4_c)  val=0.9 fall=1
+meas tran post_dff_c2q_lh TRIG v(clk_dff) val=0.9 rise=2 TARG v(q_dff) val=0.9 rise=1
+meas tran post_dff_c2q_hl TRIG v(clk_dff) val=0.9 rise=3 TARG v(q_dff) val=0.9 fall=1 TD=4.5n
+
+echo "=== POST-LAYOUT BLOCK DELAYS ==="
+print post_pg_p_lh post_pg_p_hl post_pg_g_lh post_pg_g_hl
+print post_sum_lh post_sum_hl
+print post_cla_c1_lh post_cla_c2_lh post_cla_c3_lh post_cla_c4_lh post_cla_c4_hl
+print post_dff_c2q_lh post_dff_c2q_hl
+
+set curplottitle="Daksh-2025102066-Q1-Part5-PostLayout-PG"
+plot v(a_pg)+6 v(b_pg)+4 v(p_pg)+2 v(g_pg)
+hardcopy ../plots/q1_p5_post_pg.eps v(a_pg)+6 v(b_pg)+4 v(p_pg)+2 v(g_pg)
+
+set curplottitle="Daksh-2025102066-Q1-Part5-PostLayout-SUM"
+plot v(p_sum)+4 v(c_sum)+2 v(s_sum)
+hardcopy ../plots/q1_p5_post_sum.eps v(p_sum)+4 v(c_sum)+2 v(s_sum)
+
+set curplottitle="Daksh-2025102066-Q1-Part5-PostLayout-CLA"
+plot v(c0_c)+10 v(g0_c)+8 v(c1_c)+6 v(c2_c)+4 v(c3_c)+2 v(c4_c)
+hardcopy ../plots/q1_p5_post_cla.eps v(c0_c)+10 v(g0_c)+8 v(c1_c)+6 v(c2_c)+4 v(c3_c)+2 v(c4_c)
+
+set curplottitle="Daksh-2025102066-Q1-Part5-PostLayout-DFF"
+plot v(clk_dff)+4 v(d_dff)+2 v(q_dff)
+hardcopy ../plots/q1_p5_post_dff.eps v(clk_dff)+4 v(d_dff)+2 v(q_dff)
+
+* quit (left open so plots display in interactive mode)
+.endc
+.end
+

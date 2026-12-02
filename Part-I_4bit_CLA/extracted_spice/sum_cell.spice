@@ -1,0 +1,52 @@
+* SPICE3 file created from sum_cell.ext - technology: scmos
+
+M1000 s c a_53_n16# gnd nfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=0.648p ps=2.52u
+M1001 gnd c a_15_n12# gnd nfet w=0.9u l=0.18u
++  ad=0.567p pd=3.06u as=0.324p ps=1.62u
+M1002 a_53_n16# p gnd gnd nfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1003 a_15_n12# p gnd gnd nfet w=0.9u l=0.18u
++  ad=0.324p pd=1.62u as=0.567p ps=3.06u
+M1004 vdd p a_44_32# vdd pfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1005 a_44_32# c vdd vdd pfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=0.648p ps=2.52u
+M1006 a_15_32# p vdd vdd pfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1007 s a_15_n12# a_44_32# vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+M1008 a_15_n12# c a_15_32# vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+M1009 gnd a_15_n12# s gnd nfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+C0 p vdd 0.07022f
+C1 c a_15_n12# 0.11602f
+C2 s a_53_n16# 0
+C3 gnd s 0.08052f
+C4 gnd p 0.14821f
+C5 gnd a_53_n16# 0
+C6 vdd a_15_32# 0
+C7 a_44_32# c 0.00225f
+C8 vdd a_15_n12# 0.10113f
+C9 s a_15_n12# 0.03211f
+C10 p a_15_n12# 0.07408f
+C11 gnd a_15_n12# 0.12911f
+C12 vdd a_44_32# 0.12442f
+C13 a_44_32# s 0.05556f
+C14 p a_44_32# 0.00225f
+C15 a_15_32# a_15_n12# 0
+C16 vdd c 0.06537f
+C17 s c 0.00577f
+C18 p c 0.07323f
+C19 c a_53_n16# 0
+C20 gnd c 0.14048f
+C21 a_44_32# a_15_n12# 0.00133f
+C22 vdd s 0.01731f
+C23 s 0 0.44324f **FLOATING
+C24 a_44_32# 0 0.27024f **FLOATING
+C25 a_15_n12# 0 0.60494f **FLOATING
+C26 c 0 0.58521f **FLOATING
+C27 p 0 0.57242f **FLOATING
+C28 gnd 0 0.33018f **FLOATING
+C29 vdd 0 4.59946f **FLOATING

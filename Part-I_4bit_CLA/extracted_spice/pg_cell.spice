@@ -1,0 +1,69 @@
+* SPICE3 file created from pg_cell.ext - technology: scmos
+
+M1000 a_119_32# g vdd vdd pfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1001 g a_15_32# gnd gnd nfet w=0.9u l=0.18u
++  ad=0.567p pd=3.06u as=0.567p ps=3.06u
+M1002 p a_81_n12# a_119_32# vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+M1003 gnd a_81_n12# p gnd nfet w=0.9u l=0.18u
++  ad=0.567p pd=3.06u as=0.324p ps=1.62u
+M1004 g a_15_32# vdd vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=1.134p ps=4.86u
+M1005 p g gnd gnd nfet w=0.9u l=0.18u
++  ad=0.324p pd=1.62u as=0.567p ps=3.06u
+M1006 a_81_32# a vdd vdd pfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1007 a_15_32# b a_15_n16# gnd nfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+M1008 a_15_32# a vdd vdd pfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1009 a_81_n12# b a_81_32# vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+M1010 gnd b a_81_n12# gnd nfet w=0.9u l=0.18u
++  ad=0.567p pd=3.06u as=0.324p ps=1.62u
+M1011 a_15_n16# a gnd gnd nfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1012 vdd b a_15_32# vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+M1013 a_81_n12# a gnd gnd nfet w=0.9u l=0.18u
++  ad=0.324p pd=1.62u as=0.567p ps=3.06u
+C0 g a_81_n12# 0.02634f
+C1 a_15_32# vdd 0.17301f
+C2 a_15_32# b 0.04261f
+C3 gnd a 0.15344f
+C4 vdd b 0.0658f
+C5 gnd a_15_32# 0.11258f
+C6 a a_81_n12# 0.02472f
+C7 a_81_32# vdd 0
+C8 a_15_n16# a_15_32# 0
+C9 a g 0.04764f
+C10 gnd b 0.15401f
+C11 p vdd 0.02743f
+C12 a_15_32# g 0.02708f
+C13 a_81_n12# vdd 0.06187f
+C14 a_15_n16# b 0
+C15 a_81_n12# b 0.19355f
+C16 a_119_32# vdd 0
+C17 g vdd 0.14244f
+C18 gnd p 0.0847f
+C19 a_15_n16# gnd 0
+C20 a_81_32# a_81_n12# 0
+C21 g b 0.00714f
+C22 a_15_32# a 0.03159f
+C23 gnd a_81_n12# 0.22367f
+C24 a_81_32# g 0
+C25 p a_81_n12# 0.24957f
+C26 gnd g 0.13264f
+C27 a vdd 0.07161f
+C28 a b 0.12891f
+C29 p a_119_32# 0
+C30 g p 0.05358f
+C31 p 0 0.10862f **FLOATING
+C32 a_81_n12# 0 0.69259f **FLOATING
+C33 g 0 0.83845f **FLOATING
+C34 a_15_32# 0 0.34378f **FLOATING
+C35 b 0 0.77762f **FLOATING
+C36 a 0 0.69586f **FLOATING
+C37 gnd 0 0.49224f **FLOATING
+C38 vdd 0 7.41922f **FLOATING

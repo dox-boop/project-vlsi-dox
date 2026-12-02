@@ -1,0 +1,90 @@
+magic
+tech scmos
+timestamp 1794250263
+<< error_p >>
+rect 14 4 15 15
+rect 18 7 19 11
+<< nwell >>
+rect -4 20 42 66
+<< pwell >>
+rect -4 -30 42 20
+<< ntransistor >>
+rect 13 -16 15 4
+rect 23 -16 25 4
+<< ptransistor >>
+rect 13 32 15 52
+rect 23 32 25 52
+<< ndiffusion >>
+rect 6 2 13 4
+rect 6 -14 7 2
+rect 11 -14 13 2
+rect 6 -16 13 -14
+rect 15 -16 23 4
+rect 25 2 32 4
+rect 25 -14 27 2
+rect 31 -14 32 2
+rect 25 -16 32 -14
+<< pdiffusion >>
+rect 6 50 13 52
+rect 6 34 7 50
+rect 11 34 13 50
+rect 6 32 13 34
+rect 15 50 23 52
+rect 15 34 17 50
+rect 21 34 23 50
+rect 15 32 23 34
+rect 25 50 32 52
+rect 25 34 27 50
+rect 31 34 32 50
+rect 25 32 32 34
+<< ndcontact >>
+rect 7 -14 11 2
+rect 27 -14 31 2
+<< pdcontact >>
+rect 7 34 11 50
+rect 17 34 21 50
+rect 27 34 31 50
+<< psubstratepcontact >>
+rect 4 -27 8 -23
+rect 20 -27 24 -23
+<< nsubstratencontact >>
+rect 4 59 8 63
+rect 20 59 24 63
+<< polysilicon >>
+rect 13 52 15 55
+rect 23 52 25 55
+rect 13 17 15 32
+rect 12 13 15 17
+rect 13 4 15 13
+rect 23 11 25 32
+rect 22 7 25 11
+rect 23 4 25 7
+rect 13 -19 15 -16
+rect 23 -19 25 -16
+<< polycontact >>
+rect 8 13 12 17
+rect 18 7 22 11
+<< metal1 >>
+rect -4 63 42 64
+rect -4 59 4 63
+rect 8 59 20 63
+rect 24 59 42 63
+rect -4 58 42 59
+rect 7 50 11 58
+rect 27 50 31 58
+rect 17 25 21 34
+rect 17 21 31 25
+rect 27 2 31 21
+rect 7 -22 11 -14
+rect -4 -23 42 -22
+rect -4 -27 4 -23
+rect 8 -27 20 -23
+rect 24 -27 42 -23
+rect -4 -28 42 -27
+<< labels >>
+rlabel metal1 2 59 6 63 0 vdd
+rlabel metal1 2 -27 6 -23 0 gnd
+rlabel metal1 27 10 31 14 0 y
+rlabel metal1 8 13 12 17 0 a
+rlabel metal1 18 7 22 11 0 b
+<< end >>

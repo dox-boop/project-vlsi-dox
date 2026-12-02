@@ -1,0 +1,37 @@
+# local folders
+work/
+work1/
+references/
+guidebook/
+presentation/
+Part_3_VLSI_Stuff/
+Daksh_Bhardwaj_2025102066_Submission/
+Report/plots/
+
+# local files and archives
+*.zip
+*.py
+*.tex
+Divyah_2025102063.pdf
+Course_project_vlsid2026_Due1Dec2026.pdf
+Daksh_Bhardwaj_2025102066_MidEval.pdf
+/Daksh_Bhardwaj_2025102066.pdf
+PROJECT_NAVIGATION_GUIDE.*
+VLSI Design (M26) Toolchain Setup Guide.docx
+
+# build and sim files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.vcd
+*.vvp
+sim_tb
+b3v32check.log
+vivado_proj*/
+__pycache__/
+*.pyc
+.DS_Store

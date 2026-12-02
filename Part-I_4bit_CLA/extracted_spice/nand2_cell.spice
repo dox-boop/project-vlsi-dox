@@ -1,0 +1,27 @@
+* SPICE3 file created from nand2_cell.ext - technology: scmos
+
+M1000 y b a_15_n16# gnd nfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+M1001 y a vdd vdd pfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1002 a_15_n16# a gnd gnd nfet w=1.8u l=0.18u
++  ad=0.648p pd=2.52u as=1.134p ps=4.86u
+M1003 vdd b y vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0.648p ps=2.52u
+C0 y b 0.03282f
+C1 gnd b 0.05807f
+C2 a_15_n16# y 0
+C3 a_15_n16# gnd 0
+C4 b vdd 0.03399f
+C5 y a 0.00444f
+C6 gnd a 0.05968f
+C7 a_15_n16# b 0
+C8 y gnd 0.02258f
+C9 vdd a 0.03461f
+C10 b a 0.01543f
+C11 y vdd 0.13805f
+C12 y 0 0.11637f **FLOATING
+C13 b 0 0.17967f **FLOATING
+C14 a 0 0.17945f **FLOATING
+C15 gnd 0 0.14797f **FLOATING
+C16 vdd 0 2.28838f **FLOATING

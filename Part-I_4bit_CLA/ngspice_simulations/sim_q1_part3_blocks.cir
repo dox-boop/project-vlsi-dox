@@ -1,0 +1,115 @@
+* ============================================================================
+* Part-I, Q3: Pre-Layout Functional Simulation of Individual Blocks
+* Student: Daksh Bhardwaj (2025102066)
+* ============================================================================
+.include "TSMC_180nm.txt"
+.include "cla_blocks.sp"
+
+.global gnd
+VDD vdd gnd 1.8
+
+* ----------------------------------------------------------------------------
+* Test 1: PG_CELL (All 4 combinations of a, b: 00, 01, 10, 11)
+* ----------------------------------------------------------------------------
+Va_pg a_pg gnd PULSE(0 1.8 2n 50p 50p 2n 4n)
+Vb_pg b_pg gnd PULSE(0 1.8 1n 50p 50p 1n 2n)
+X_pg_dut a_pg b_pg p_pg g_pg vdd gnd PG_CELL
+X_load_p p_pg p_pg_ld vdd gnd INV
+X_load_g g_pg g_pg_ld vdd gnd INV
+
+* ----------------------------------------------------------------------------
+* Test 2: SUM_CELL (All 4 combinations of p, c: 00, 01, 10, 11)
+* ----------------------------------------------------------------------------
+Vp_sum p_sum gnd PULSE(0 1.8 2n 50p 50p 2n 4n)
+Vc_sum c_sum gnd PULSE(0 1.8 1n 50p 50p 1n 2n)
+X_sum_dut p_sum c_sum s_sum vdd gnd SUM_CELL
+X_load_s s_sum s_sum_ld vdd gnd INV
+
+* ----------------------------------------------------------------------------
+* Test 3: CLA_GEN (Carry propagation & generation test)
+*   0-2ns: P=1111, G=0000, C0=0 -> C1..C4 = 0000
+*   2-4ns: P=1111, G=0000, C0=1 -> C1..C4 = 1111 (Full ripple propagation)
+*   4-6ns: P=0000, G=0001, C0=0 -> C1=1, C2..C4=0 (G0 generate only)
+*   6-8ns: P=1110, G=0001, C0=0 -> C1..C4 = 1111 (G0 propagated through P1..P3)
+* ----------------------------------------------------------------------------
+Vp0 p0_c gnd PWL(0 1.8 3.95n 1.8 4.0n 0 8n 0)
+Vp1 p1_c gnd PWL(0 1.8 3.95n 1.8 4.0n 0 5.95n 0 6.0n 1.8 8n 1.8)
+Vp2 p2_c gnd PWL(0 1.8 3.95n 1.8 4.0n 0 5.95n 0 6.0n 1.8 8n 1.8)
+Vp3 p3_c gnd PWL(0 1.8 3.95n 1.8 4.0n 0 5.95n 0 6.0n 1.8 8n 1.8)
+
+Vg0 g0_c gnd PWL(0 0 3.95n 0 4.0n 1.8 8n 1.8)
+Vg1 g1_c gnd 0
+Vg2 g2_c gnd 0
+Vg3 g3_c gnd 0
+
+Vc0 c0_c gnd PWL(0 0 1.95n 0 2.0n 1.8 3.95n 1.8 4.0n 0 8n 0)
+
+X_cla_dut p0_c p1_c p2_c p3_c g0_c g1_c g2_c g3_c c0_c c1_c c2_c c3_c c4_c vdd gnd CLA_GEN
+X_ld_c1 c1_c c1_ld vdd gnd INV
+X_ld_c2 c2_c c2_ld vdd gnd INV
+X_ld_c3 c3_c c3_ld vdd gnd INV
+X_ld_c4 c4_c c4_ld vdd gnd INV
+
+* ----------------------------------------------------------------------------
+* Test 4: DFF (Positive-Edge-Triggered Master-Slave D-Flip-Flop)
+* ----------------------------------------------------------------------------
+Vclk_dff clk_dff gnd PULSE(0 1.8 0.5n 50p 50p 0.95n 2.0n)
+Vd_dff   d_dff   gnd PWL(0 0 0.2n 1.8 1.8n 1.8 1.85n 0 3.2n 0 3.25n 1.8 5.2n 1.8 5.25n 0 8n 0)
+X_dff_dut d_dff clk_dff q_dff vdd gnd DFF
+X_ld_dff  q_dff q_dff_ld vdd gnd INV
+
+.tran 5p 8n
+
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set color2 = red
+set color3 = blue
+set color4 = darkgreen
+set color5 = magenta
+set color6 = orange
+
+run
+
+* Measure PG_CELL propagation delays
+meas tran tpd_pg_p_lh TRIG v(b_pg) val=0.9 rise=1 TARG v(p_pg) val=0.9 rise=1
+meas tran tpd_pg_p_hl TRIG v(b_pg) val=0.9 rise=2 TARG v(p_pg) val=0.9 fall=2
+meas tran tpd_pg_g_lh TRIG v(b_pg) val=0.9 rise=2 TARG v(g_pg) val=0.9 rise=1
+meas tran tpd_pg_g_hl TRIG v(b_pg) val=0.9 fall=2 TARG v(g_pg) val=0.9 fall=1
+
+* Measure SUM_CELL propagation delays
+meas tran tpd_sum_lh TRIG v(c_sum) val=0.9 rise=1 TARG v(s_sum) val=0.9 rise=1
+meas tran tpd_sum_hl TRIG v(c_sum) val=0.9 rise=2 TARG v(s_sum) val=0.9 fall=2
+
+* Measure CLA_GEN propagation delays (C0 -> C1, C2, C3, C4)
+meas tran tpd_cla_c1_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c1_c) val=0.9 rise=1
+meas tran tpd_cla_c2_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c2_c) val=0.9 rise=1
+meas tran tpd_cla_c3_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c3_c) val=0.9 rise=1
+meas tran tpd_cla_c4_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c4_c) val=0.9 rise=1
+meas tran tpd_cla_c4_hl TRIG v(c0_c) val=0.9 fall=1 TARG v(c4_c) val=0.9 fall=1
+
+* Plot 1: PG_CELL
+set curplottitle="Daksh-2025102066-Q1-Part3-PG-Block"
+plot v(a_pg)+6 v(b_pg)+4 v(p_pg)+2 v(g_pg)
+hardcopy ../plots/q1_p3_pg_block.eps v(a_pg)+6 v(b_pg)+4 v(p_pg)+2 v(g_pg)
+
+* Plot 2: SUM_CELL
+set curplottitle="Daksh-2025102066-Q1-Part3-SUM-Block"
+plot v(p_sum)+4 v(c_sum)+2 v(s_sum)
+hardcopy ../plots/q1_p3_sum_block.eps v(p_sum)+4 v(c_sum)+2 v(s_sum)
+
+* Plot 3: CLA_GEN
+set curplottitle="Daksh-2025102066-Q1-Part3-CLA-Generator"
+plot v(c0_c)+10 v(g0_c)+8 v(c1_c)+6 v(c2_c)+4 v(c3_c)+2 v(c4_c)
+hardcopy ../plots/q1_p3_cla_block.eps v(c0_c)+10 v(g0_c)+8 v(c1_c)+6 v(c2_c)+4 v(c3_c)+2 v(c4_c)
+
+* Plot 4: DFF
+set curplottitle="Daksh-2025102066-Q1-Part3-DFF-Block"
+plot v(clk_dff)+4 v(d_dff)+2 v(q_dff)
+hardcopy ../plots/q1_p3_dff_block.eps v(clk_dff)+4 v(d_dff)+2 v(q_dff)
+
+* quit (left open so plots display in interactive mode)
+.endc
+.end
+
