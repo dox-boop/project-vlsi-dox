@@ -63,7 +63,7 @@ meas tran post_pg_p_hl  TRIG v(b_pg)  val=0.9 rise=2 TARG v(p_pg)  val=0.9 fall=
 meas tran post_pg_g_lh  TRIG v(b_pg)  val=0.9 rise=2 TARG v(g_pg)  val=0.9 rise=1
 meas tran post_pg_g_hl  TRIG v(b_pg)  val=0.9 fall=2 TARG v(g_pg)  val=0.9 fall=1
 meas tran post_sum_lh   TRIG v(c_sum) val=0.9 rise=1 TARG v(s_sum) val=0.9 rise=1
-meas tran post_sum_hl   TRIG v(c_sum) val=0.9 rise=2 TARG v(s_sum) val=0.9 fall=2
+meas tran post_sum_hl   TRIG v(c_sum) val=0.9 rise=2 TARG v(s_sum) val=0.9 fall=1 TD=2.8n
 meas tran post_cla_c1_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c1_c)  val=0.9 rise=1
 meas tran post_cla_c2_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c2_c)  val=0.9 rise=1
 meas tran post_cla_c3_lh TRIG v(c0_c) val=0.9 rise=1 TARG v(c3_c)  val=0.9 rise=1

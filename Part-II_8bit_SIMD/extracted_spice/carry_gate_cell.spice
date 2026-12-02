@@ -1,34 +1,33 @@
 * SPICE3 file created from carry_gate_cell.ext - technology: scmos
 
-M1000 gnd simd_mode cin_1 gnd nfet w=0.9u l=0.18u
-+  ad=0.567p pd=3.06u as=0.324p ps=1.62u
-M1001 a_43_32# a_15_n12# vdd vdd pfet w=1.8u l=0.18u
-+  ad=0.648p pd=2.52u as=1.134p ps=4.86u
-M1002 cin_1 a_15_n12# gnd gnd nfet w=0.9u l=0.18u
-+  ad=0.324p pd=1.62u as=0.567p ps=3.06u
-M1003 a_15_n12# cout_0 gnd gnd nfet w=0.9u l=0.18u
-+  ad=0.567p pd=3.06u as=0.567p ps=3.06u
-M1004 cin_1 simd_mode a_43_32# vdd pfet w=1.8u l=0.18u
-+  ad=1.134p pd=4.86u as=0.648p ps=2.52u
-M1005 a_15_n12# cout_0 vdd vdd pfet w=1.8u l=0.18u
-+  ad=1.134p pd=4.86u as=1.134p ps=4.86u
-C0 a_43_32# cin_1 0
-C1 cin_1 a_15_n12# 0.02861f
-C2 simd_mode cin_1 0.09904f
-C3 gnd cout_0 0.07068f
-C4 simd_mode a_15_n12# 0.00647f
-C5 vdd cout_0 0.03461f
-C6 gnd cin_1 0.08485f
-C7 gnd a_15_n12# 0.15305f
-C8 vdd cin_1 0.02749f
-C9 simd_mode gnd 0.06021f
-C10 a_43_32# vdd 0
-C11 cout_0 a_15_n12# 0.02747f
-C12 vdd a_15_n12# 0.10755f
-C13 simd_mode vdd 0.03181f
-C14 cin_1 0 0.12122f **FLOATING
-C15 simd_mode 0 0.19083f **FLOATING
-C16 a_15_n12# 0 0.31773f **FLOATING
-C17 cout_0 0 0.20607f **FLOATING
-C18 gnd 0 0.24369f **FLOATING
-C19 vdd 0 3.65227f **FLOATING
+M1000 cin_1 a_17_n12# gnd gnd nfet w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.729p ps=3.42u
+M1001 cin_1 simd_mode a_53_64# vdd pfet w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.134p ps=3.06u
+M1002 a_53_64# a_17_n12# vdd vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1003 a_17_n12# cout_0 vdd vdd pfet w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.458p ps=5.22u
+M1004 a_17_n12# cout_0 gnd gnd nfet w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.729p ps=3.42u
+M1005 gnd simd_mode cin_1 gnd nfet w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.567p ps=2.16u
+C0 a_17_n12# cin_1 0.05177f
+C1 gnd cin_1 0.03483f
+C2 vdd a_53_64# 0
+C3 gnd simd_mode 0.07194f
+C4 a_53_64# cin_1 0
+C5 cout_0 a_17_n12# 0.05338f
+C6 gnd cout_0 0.06219f
+C7 vdd cin_1 0.1049f
+C8 gnd a_17_n12# 0.11242f
+C9 simd_mode vdd 0.08754f
+C10 cout_0 vdd 0.09979f
+C11 simd_mode cin_1 0.0971f
+C12 a_17_n12# vdd 0.16912f
+C13 cin_1 0 0.24826f **FLOATING
+C14 simd_mode 0 0.32245f **FLOATING
+C15 a_17_n12# 0 0.53774f **FLOATING
+C16 cout_0 0 0.32245f **FLOATING
+C17 gnd 0 0.31783f **FLOATING
+C18 vdd 0 7.9412f **FLOATING

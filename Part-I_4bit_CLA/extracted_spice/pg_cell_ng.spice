@@ -1,0 +1,67 @@
+* SPICE3 file created from pg_cell.ext - technology: scmos
+
+M1000 p a_105_n12# a_157_64# vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.134p ps=3.06u
+M1001 a_105_n12# a gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.729p ps=3.42u
+M1002 p g gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.729p ps=3.42u
+M1003 a_17_n16# a gnd gnd CMOSN w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1004 g a_17_64# vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.458p ps=5.22u
+M1005 a_17_64# a vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1006 a_157_64# g vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1007 a_105_n12# b a_105_64# vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.134p ps=3.06u
+M1008 a_105_64# a vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1009 gnd b a_105_n12# gnd CMOSN w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.567p ps=2.16u
+M1010 vdd b a_17_64# vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.134p ps=3.06u
+M1011 g a_17_64# gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.729p ps=3.42u
+M1012 gnd a_105_n12# p gnd CMOSN w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.567p ps=2.16u
+M1013 a_17_64# b a_17_n16# gnd CMOSN w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.134p ps=3.06u
+C0 vdd a_105_n12# 0.24865f
+C1 g b 0.00999f
+C2 a_105_64# a_105_n12# 0
+C3 vdd a_105_64# 0
+C4 gnd b 0.19958f
+C5 a_105_n12# b 0.10539f
+C6 p a_157_64# 0
+C7 a_17_n16# b 0
+C8 vdd b 0.17701f
+C9 a_17_64# a 0.04691f
+C10 a_17_64# g 0.05338f
+C11 p g 0.0937f
+C12 a_17_64# gnd 0.10501f
+C13 vdd a_17_64# 0.18781f
+C14 p gnd 0.03476f
+C15 p a_105_n12# 0.47345f
+C16 g a 0.01033f
+C17 p vdd 0.10431f
+C18 vdd a_157_64# 0
+C19 gnd a 0.13627f
+C20 a_105_n12# a 0.05731f
+C21 a_17_64# b 0.07623f
+C22 vdd a 0.23342f
+C23 gnd g 0.09727f
+C24 g a_105_n12# 0.0183f
+C25 vdd g 0.22392f
+C26 gnd a_105_n12# 0.11072f
+C27 gnd a_17_n16# 0
+C28 a b 0.00309f
+C29 p 0 0.17844f
+C30 a_105_n12# 0 1.06898f
+C31 g 0 1.40863f
+C32 a_17_64# 0 0.5746f
+C33 b 0 1.59207f
+C34 a 0 1.62269f
+C35 gnd 0 0.64053f
+C36 vdd 0 16.2333f

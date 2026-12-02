@@ -1,0 +1,133 @@
+magic
+tech scmos
+timestamp 1796230742
+<< nwell >>
+rect -6 24 94 100
+<< pwell >>
+rect -6 -30 94 24
+<< ntransistor >>
+rect 15 -12 17 -2
+rect 51 -12 53 -2
+rect 67 -12 69 -2
+<< ptransistor >>
+rect 15 64 17 84
+rect 51 64 53 84
+rect 67 64 69 84
+<< ndiffusion >>
+rect 6 -3 15 -2
+rect 6 -11 7 -3
+rect 11 -11 15 -3
+rect 6 -12 15 -11
+rect 17 -3 28 -2
+rect 17 -11 23 -3
+rect 27 -11 28 -3
+rect 17 -12 28 -11
+rect 42 -3 51 -2
+rect 42 -11 43 -3
+rect 47 -11 51 -3
+rect 42 -12 51 -11
+rect 53 -3 67 -2
+rect 53 -11 59 -3
+rect 63 -11 67 -3
+rect 53 -12 67 -11
+rect 69 -3 80 -2
+rect 69 -11 75 -3
+rect 79 -11 80 -3
+rect 69 -12 80 -11
+<< pdiffusion >>
+rect 6 82 15 84
+rect 6 66 7 82
+rect 11 66 15 82
+rect 6 64 15 66
+rect 17 82 28 84
+rect 17 66 23 82
+rect 27 66 28 82
+rect 17 64 28 66
+rect 42 82 51 84
+rect 42 66 43 82
+rect 47 66 51 82
+rect 42 64 51 66
+rect 53 64 67 84
+rect 69 82 80 84
+rect 69 66 75 82
+rect 79 66 80 82
+rect 69 64 80 66
+<< ndcontact >>
+rect 7 -11 11 -3
+rect 23 -11 27 -3
+rect 43 -11 47 -3
+rect 59 -11 63 -3
+rect 75 -11 79 -3
+<< pdcontact >>
+rect 7 66 11 82
+rect 23 66 27 82
+rect 43 66 47 82
+rect 75 66 79 82
+<< psubstratepcontact >>
+rect 4 -27 8 -23
+rect 20 -27 24 -23
+rect 36 -27 40 -23
+rect 52 -27 56 -23
+rect 68 -27 72 -23
+<< nsubstratencontact >>
+rect 4 93 8 97
+rect 20 93 24 97
+rect 36 93 40 97
+rect 52 93 56 97
+rect 68 93 72 97
+<< polysilicon >>
+rect 15 84 17 87
+rect 51 84 53 87
+rect 67 84 69 87
+rect 15 32 17 64
+rect 51 32 53 64
+rect 15 -2 17 28
+rect 51 -2 53 28
+rect 67 18 69 64
+rect 67 -2 69 14
+rect 15 -15 17 -12
+rect 51 -15 53 -12
+rect 67 -15 69 -12
+<< polycontact >>
+rect 14 28 18 32
+rect 50 28 54 32
+rect 66 14 70 18
+<< metal1 >>
+rect -6 97 94 98
+rect -6 93 4 97
+rect 8 93 20 97
+rect 24 93 36 97
+rect 40 93 52 97
+rect 56 93 68 97
+rect 72 93 94 97
+rect -6 92 94 93
+rect 7 82 11 92
+rect 43 82 47 92
+rect 14 22 18 28
+rect 23 26 27 66
+rect 75 63 79 66
+rect 59 59 79 63
+rect 50 26 54 28
+rect 23 22 54 26
+rect 23 -3 27 22
+rect 59 -3 63 59
+rect 75 34 79 59
+rect 66 8 70 14
+rect 7 -22 11 -11
+rect 43 -22 47 -11
+rect 75 -22 79 -11
+rect -6 -23 94 -22
+rect -6 -27 4 -23
+rect 8 -27 20 -23
+rect 24 -27 36 -23
+rect 40 -27 52 -23
+rect 56 -27 68 -23
+rect 72 -27 94 -23
+rect -6 -28 94 -27
+<< labels >>
+rlabel metal1 2 93 6 97 0 vdd
+rlabel metal1 2 -27 6 -23 0 gnd
+rlabel metal1 14 22 18 26 0 cout_0
+rlabel metal1 66 8 70 12 0 simd_mode
+rlabel metal1 75 36 79 40 0 cin_1
+<< end >>

@@ -1,90 +1,91 @@
 magic
 tech scmos
-timestamp 1794250263
-<< error_p >>
-rect 14 4 15 15
-rect 18 7 19 11
+timestamp 1796230742
 << nwell >>
-rect -4 20 42 66
+rect -6 24 58 100
 << pwell >>
-rect -4 -30 42 20
+rect -6 -30 58 24
 << ntransistor >>
-rect 13 -16 15 4
-rect 23 -16 25 4
+rect 15 -16 17 4
+rect 31 -16 33 4
 << ptransistor >>
-rect 13 32 15 52
-rect 23 32 25 52
+rect 15 64 17 84
+rect 31 64 33 84
 << ndiffusion >>
-rect 6 2 13 4
+rect 6 2 15 4
 rect 6 -14 7 2
-rect 11 -14 13 2
-rect 6 -16 13 -14
-rect 15 -16 23 4
-rect 25 2 32 4
-rect 25 -14 27 2
-rect 31 -14 32 2
-rect 25 -16 32 -14
+rect 11 -14 15 2
+rect 6 -16 15 -14
+rect 17 -16 31 4
+rect 33 2 44 4
+rect 33 -14 39 2
+rect 43 -14 44 2
+rect 33 -16 44 -14
 << pdiffusion >>
-rect 6 50 13 52
-rect 6 34 7 50
-rect 11 34 13 50
-rect 6 32 13 34
-rect 15 50 23 52
-rect 15 34 17 50
-rect 21 34 23 50
-rect 15 32 23 34
-rect 25 50 32 52
-rect 25 34 27 50
-rect 31 34 32 50
-rect 25 32 32 34
+rect 6 82 15 84
+rect 6 66 7 82
+rect 11 66 15 82
+rect 6 64 15 66
+rect 17 82 31 84
+rect 17 66 23 82
+rect 27 66 31 82
+rect 17 64 31 66
+rect 33 82 44 84
+rect 33 66 39 82
+rect 43 66 44 82
+rect 33 64 44 66
 << ndcontact >>
 rect 7 -14 11 2
-rect 27 -14 31 2
+rect 39 -14 43 2
 << pdcontact >>
-rect 7 34 11 50
-rect 17 34 21 50
-rect 27 34 31 50
+rect 7 66 11 82
+rect 23 66 27 82
+rect 39 66 43 82
 << psubstratepcontact >>
 rect 4 -27 8 -23
 rect 20 -27 24 -23
+rect 36 -27 40 -23
 << nsubstratencontact >>
-rect 4 59 8 63
-rect 20 59 24 63
+rect 4 93 8 97
+rect 20 93 24 97
+rect 36 93 40 97
 << polysilicon >>
-rect 13 52 15 55
-rect 23 52 25 55
-rect 13 17 15 32
-rect 12 13 15 17
-rect 13 4 15 13
-rect 23 11 25 32
-rect 22 7 25 11
-rect 23 4 25 7
-rect 13 -19 15 -16
-rect 23 -19 25 -16
+rect 15 84 17 87
+rect 31 84 33 87
+rect 15 32 17 64
+rect 15 4 17 28
+rect 31 18 33 64
+rect 31 4 33 14
+rect 15 -19 17 -16
+rect 31 -19 33 -16
 << polycontact >>
-rect 8 13 12 17
-rect 18 7 22 11
+rect 14 28 18 32
+rect 30 14 34 18
 << metal1 >>
-rect -4 63 42 64
-rect -4 59 4 63
-rect 8 59 20 63
-rect 24 59 42 63
-rect -4 58 42 59
-rect 7 50 11 58
-rect 27 50 31 58
-rect 17 25 21 34
-rect 17 21 31 25
-rect 27 2 31 21
+rect -6 97 58 98
+rect -6 93 4 97
+rect 8 93 20 97
+rect 24 93 36 97
+rect 40 93 58 97
+rect -6 92 58 93
+rect 7 82 11 92
+rect 39 82 43 92
+rect 23 54 27 66
+rect 23 50 43 54
+rect 14 22 18 28
+rect 30 8 34 14
+rect 39 2 43 50
 rect 7 -22 11 -14
-rect -4 -23 42 -22
-rect -4 -27 4 -23
+rect -6 -23 58 -22
+rect -6 -27 4 -23
 rect 8 -27 20 -23
-rect 24 -27 42 -23
-rect -4 -28 42 -27
+rect 24 -27 36 -23
+rect 40 -27 58 -23
+rect -6 -28 58 -27
 << labels >>
-rlabel metal1 2 59 6 63 0 vdd
+rlabel metal1 2 93 6 97 0 vdd
 rlabel metal1 2 -27 6 -23 0 gnd
-rlabel metal1 27 10 31 14 0 y
-rlabel metal1 8 13 12 17 0 a
-rlabel metal1 18 7 22 11 0 b
+rlabel metal1 14 22 18 26 0 a
+rlabel metal1 30 8 34 12 0 b
+rlabel metal1 39 22 43 26 0 y
 << end >>

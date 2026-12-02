@@ -1,0 +1,80 @@
+* ============================================================================
+* Part-I, Q9 (Custom Primary-Input Critical Path Vector):
+*   B = 0100_2, C0 = 1, A[3:1] = 101_2, A0 toggling 0 <-> 1 (A = 1010 <-> 1011)
+*   Transition 1 (t=2ns, A0: 0->1): 10 + 4 + 1 = 15 (0_1111) -> 11 + 4 + 1 = 16 (1_0000)
+*   Transition 2 (t=5ns, A0: 1->0): 11 + 4 + 1 = 16 (1_0000) -> 10 + 4 + 1 = 15 (0_1111)
+*   Exercises all 3 stages: PG_CELL_0 (A0->P0) -> CLA_GEN (P0->C3/C4) -> SUM_CELL_3 (C3->S3)
+* Student: Daksh Bhardwaj (2025102066)
+* ============================================================================
+.include "TSMC_180nm.txt"
+.include "cla_blocks.sp"
+.include "postlayout_blocks.sp"
+
+.global gnd
+VDD vdd gnd 1.8
+
+* Primary inputs: A = 101{A0}, B = 0100, C0 = 1
+Va0 a0 gnd PWL(0 0 1.975n 0 2.025n 1.8 4.975n 1.8 5.025n 0 8n 0)
+Va1 a1 gnd 1.8
+Va2 a2 gnd 0
+Va3 a3 gnd 1.8
+
+Vb0 b0 gnd 0
+Vb1 b1 gnd 0
+Vb2 b2 gnd 1.8
+Vb3 b3 gnd 0
+
+Vc0 c0 gnd 1.8
+
+* Pre-layout CLA4_CORE (with 20L/10L output load inverters)
+X_pre a0 a1 a2 a3 b0 b1 b2 b3 c0 s0_pre s1_pre s2_pre s3_pre c4_pre vdd gnd CLA4_CORE
+X_ld_s0p s0_pre s0p_ld vdd gnd INV
+X_ld_s1p s1_pre s1p_ld vdd gnd INV
+X_ld_s2p s2_pre s2p_ld vdd gnd INV
+X_ld_s3p s3_pre s3p_ld vdd gnd INV
+X_ld_c4p c4_pre c4p_ld vdd gnd INV
+
+* Post-layout CLA4_CORE_POST (already includes internal 20L/10L output load inverters)
+X_post a0 a1 a2 a3 b0 b1 b2 b3 c0 s0_post s1_post s2_post s3_post c4_post vdd gnd CLA4_CORE_POST
+
+.tran 5p 8n
+
+.control
+run
+
+* Pre-layout delays (A0 -> S0..S3, C4)
+meas tran pre_a0_s0_hl TRIG v(a0) val=0.9 rise=1 TARG v(s0_pre) val=0.9 fall=1
+meas tran pre_a0_s1_hl TRIG v(a0) val=0.9 rise=1 TARG v(s1_pre) val=0.9 fall=1
+meas tran pre_a0_s2_hl TRIG v(a0) val=0.9 rise=1 TARG v(s2_pre) val=0.9 fall=1
+meas tran pre_a0_s3_hl TRIG v(a0) val=0.9 rise=1 TARG v(s3_pre) val=0.9 fall=1
+meas tran pre_a0_c4_lh TRIG v(a0) val=0.9 rise=1 TARG v(c4_pre) val=0.9 rise=1
+
+meas tran pre_a0_s0_lh TRIG v(a0) val=0.9 fall=1 TARG v(s0_pre) val=0.9 rise=1
+meas tran pre_a0_s1_lh TRIG v(a0) val=0.9 fall=1 TARG v(s1_pre) val=0.9 rise=1
+meas tran pre_a0_s2_lh TRIG v(a0) val=0.9 fall=1 TARG v(s2_pre) val=0.9 rise=1
+meas tran pre_a0_s3_lh TRIG v(a0) val=0.9 fall=1 TARG v(s3_pre) val=0.9 rise=1
+meas tran pre_a0_c4_hl TRIG v(a0) val=0.9 fall=1 TARG v(c4_pre) val=0.9 fall=1
+
+* Post-layout delays (A0 -> S0..S3, C4)
+meas tran post_a0_s0_hl TRIG v(a0) val=0.9 rise=1 TARG v(s0_post) val=0.9 fall=1
+meas tran post_a0_s1_hl TRIG v(a0) val=0.9 rise=1 TARG v(s1_post) val=0.9 fall=1
+meas tran post_a0_s2_hl TRIG v(a0) val=0.9 rise=1 TARG v(s2_post) val=0.9 fall=1
+meas tran post_a0_s3_hl TRIG v(a0) val=0.9 rise=1 TARG v(s3_post) val=0.9 fall=1
+meas tran post_a0_c4_lh TRIG v(a0) val=0.9 rise=1 TARG v(c4_post) val=0.9 rise=1
+
+meas tran post_a0_s0_lh TRIG v(a0) val=0.9 fall=1 TARG v(s0_post) val=0.9 rise=1
+meas tran post_a0_s1_lh TRIG v(a0) val=0.9 fall=1 TARG v(s1_post) val=0.9 rise=1
+meas tran post_a0_s2_lh TRIG v(a0) val=0.9 fall=1 TARG v(s2_post) val=0.9 rise=1
+meas tran post_a0_s3_lh TRIG v(a0) val=0.9 fall=1 TARG v(s3_post) val=0.9 rise=1
+meas tran post_a0_c4_hl TRIG v(a0) val=0.9 fall=1 TARG v(c4_post) val=0.9 fall=1
+
+echo "=== PRE-LAYOUT CUSTOM A0 CRITPATH ==="
+print pre_a0_s0_hl pre_a0_s1_hl pre_a0_s2_hl pre_a0_s3_hl pre_a0_c4_lh
+print pre_a0_s0_lh pre_a0_s1_lh pre_a0_s2_lh pre_a0_s3_lh pre_a0_c4_hl
+echo "=== POST-LAYOUT CUSTOM A0 CRITPATH ==="
+print post_a0_s0_hl post_a0_s1_hl post_a0_s2_hl post_a0_s3_hl post_a0_c4_lh
+print post_a0_s0_lh post_a0_s1_lh post_a0_s2_lh post_a0_s3_lh post_a0_c4_hl
+
+wrdata /tmp/q1_p9_custom_wave.txt v(a0) v(s0_post) v(s1_post) v(s2_post) v(s3_post) v(c4_post)
+.endc
+.end

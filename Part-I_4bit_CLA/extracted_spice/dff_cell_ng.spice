@@ -1,0 +1,90 @@
+* SPICE3 file created from dff_cell.ext - technology: scmos
+
+M1000 a_105_n12# a_33_n12# gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.729p ps=3.42u
+M1001 a_209_n12# a_30_14# a_281_n9# gnd CMOSN w=0.36u l=0.18u
++  ad=0.5022p pd=3.06u as=0.2268p ps=1.62u
+M1002 a_141_n9# a_105_n12# gnd gnd CMOSN w=0.36u l=0.18u
++  ad=0.2268p pd=1.62u as=0.405p ps=2.7u
+M1003 a_30_14# clk vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.458p ps=5.22u
+M1004 q a_209_n12# vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.458p ps=5.22u
+M1005 a_209_n12# a_30_14# a_193_64# vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.134p ps=3.06u
+M1006 a_209_n12# clk a_281_70# vdd CMOSP w=0.72u l=0.18u
++  ad=0.7128p pd=3.42u as=0.4536p ps=1.98u
+M1007 a_17_64# d vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1008 a_141_70# a_105_n12# vdd vdd CMOSP w=0.72u l=0.18u
++  ad=0.4536p pd=1.98u as=0.5832p ps=3.06u
+M1009 a_193_n12# a_105_n12# gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.729p ps=3.42u
+M1010 a_193_64# a_105_n12# vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1011 a_209_n12# clk a_193_n12# gnd CMOSN w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.567p ps=2.16u
+M1012 a_33_n12# a_30_14# a_17_n12# gnd CMOSN w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.567p ps=2.16u
+M1013 a_281_n9# q gnd gnd CMOSN w=0.36u l=0.18u
++  ad=0.2268p pd=1.62u as=0.405p ps=2.7u
+M1014 a_33_n12# clk a_141_n9# gnd CMOSN w=0.36u l=0.18u
++  ad=0.5022p pd=3.06u as=0.2268p ps=1.62u
+M1015 a_105_n12# a_33_n12# vdd vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.458p ps=5.22u
+M1016 q a_209_n12# gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.729p ps=3.42u
+M1017 a_17_n12# d gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.729p ps=3.42u
+M1018 a_281_70# q vdd vdd CMOSP w=0.72u l=0.18u
++  ad=0.4536p pd=1.98u as=0.5832p ps=3.06u
+M1019 a_33_n12# clk a_17_64# vdd CMOSP w=1.8u l=0.18u
++  ad=1.782p pd=5.58u as=1.134p ps=3.06u
+M1020 a_33_n12# a_30_14# a_141_70# vdd CMOSP w=0.72u l=0.18u
++  ad=0.7128p pd=3.42u as=0.4536p ps=1.98u
+M1021 a_30_14# clk gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.891p pd=3.78u as=0.729p ps=3.42u
+C0 a_193_64# a_30_14# 0
+C1 q clk 0.01f
+C2 vdd d 0.09989f
+C3 gnd a_193_n12# 0
+C4 vdd q 0.2145f
+C5 a_30_14# clk 0.65235f
+C6 a_209_n12# clk 0.06284f
+C7 vdd a_30_14# 0.2438f
+C8 vdd a_209_n12# 0.29635f
+C9 a_33_n12# clk 0.08791f
+C10 gnd clk 0.23775f
+C11 vdd a_33_n12# 0.31504f
+C12 a_105_n12# clk 0.17219f
+C13 vdd a_105_n12# 0.3138f
+C14 q a_30_14# 0.01063f
+C15 a_209_n12# q 0.13425f
+C16 vdd a_141_70# 0
+C17 gnd d 0.06221f
+C18 a_193_64# vdd 0
+C19 gnd a_281_n9# 0
+C20 gnd q 0.13917f
+C21 a_209_n12# a_30_14# 0.28297f
+C22 gnd a_141_n9# 0
+C23 a_17_64# clk 0
+C24 a_33_n12# a_30_14# 0.30705f
+C25 gnd a_30_14# 0.40594f
+C26 gnd a_209_n12# 0.13443f
+C27 vdd a_17_64# 0
+C28 vdd clk 0.52238f
+C29 gnd a_33_n12# 0.13446f
+C30 a_105_n12# a_30_14# 0.01934f
+C31 gnd a_17_n12# 0
+C32 a_33_n12# a_105_n12# 0.11392f
+C33 vdd a_281_70# 0
+C34 gnd a_105_n12# 0.19668f
+C35 q 0 1.04852f
+C36 a_209_n12# 0 1.58862f
+C37 a_105_n12# 0 1.72015f
+C38 a_30_14# 0 3.44575f
+C39 a_33_n12# 0 1.96326f
+C40 clk 0 3.70104f
+C41 d 0 0.33215f
+C42 gnd 0 0.90397f
+C43 vdd 0 26.0229f

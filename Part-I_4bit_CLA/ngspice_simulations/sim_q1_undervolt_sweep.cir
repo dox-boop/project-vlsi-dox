@@ -1,0 +1,76 @@
+* ============================================================================
+* Part-I, Q11 (TA Point #3): Undervolting (VDD Scaling) Sweep
+*   Sweeps VDD in {1.8, 1.5, 1.2, 1.0, 0.9, 0.8, 0.7, 0.6} V on:
+*     1) Extracted CLA4_CORE_POST (Custom A0 critical-path vector)
+*     2) Extracted DFF_POST (t_C2Q)
+*     3) Extracted CLA4_REG_POST (50 MHz reference clock, T_clk = 20 ns)
+* Student: Daksh Bhardwaj (2025102066)
+* ============================================================================
+.include "TSMC_180nm.txt"
+.include "postlayout_blocks.sp"
+
+.global gnd
+.param vdd_p = 1.8
+.param vth_p = 0.9
+
+VDD_cp  vdd_cp  gnd {vdd_p}
+VDD_reg vdd_reg gnd {vdd_p}
+
+* 1. Combinational Core (Custom A0 Critical-Path Vector: A=1010<->1011, B=0100, C0=1)
+Va0 a0 gnd PWL(0 0 9.975n 0 10.025n {vdd_p} 39.975n {vdd_p} 40.025n 0 70n 0)
+Va1 a1 gnd {vdd_p}
+Va2 a2 gnd 0
+Va3 a3 gnd {vdd_p}
+Vb0 b0 gnd 0
+Vb1 b1 gnd 0
+Vb2 b2 gnd {vdd_p}
+Vb3 b3 gnd 0
+Vc0 c0 gnd {vdd_p}
+
+X_cp a0 a1 a2 a3 b0 b1 b2 b3 c0 s0_cp s1_cp s2_cp s3_cp c4_cp vdd_cp gnd CLA4_CORE_POST
+
+* 2. Extracted DFF_POST (t_C2Q measurement)
+Vclk_d clk_d gnd PULSE(0 {vdd_p} 10n 50p 50p 9.95n 20n)
+Vd_d   d_d   gnd PWL(0 0 2n 0 2.1n {vdd_p} 35n {vdd_p} 35.1n 0 70n 0)
+X_dff d_d clk_d q_d vdd_cp gnd DFF_POST
+X_ld  q_d q_d_ld vdd_cp gnd INV_POST
+
+* 3. Registered 4-bit CLA at f_ref = 50 MHz (T_clk = 20 ns)
+*    Edge 1 (10ns): captures A=1010, B=0100, C0=1 -> output at Edge 2 (30ns): S=1111, C4=0
+*    Edge 2 (30ns): captures A=1011, B=0100, C0=1 -> output at Edge 3 (50ns): S=0000, C4=1
+Vclk_r clk_r gnd PULSE(0 {vdd_p} 10n 50p 50p 9.95n 20n)
+Va0_r a0_r gnd PWL(0 0 22n 0 22.1n {vdd_p} 70n {vdd_p})
+Va1_r a1_r gnd {vdd_p}
+Va2_r a2_r gnd 0
+Va3_r a3_r gnd {vdd_p}
+Vb0_r b0_r gnd 0
+Vb1_r b1_r gnd 0
+Vb2_r b2_r gnd {vdd_p}
+Vb3_r b3_r gnd 0
+Vc0_r c0_r gnd {vdd_p}
+
+X_reg clk_r a0_r a1_r a2_r a3_r b0_r b1_r b2_r b3_r c0_r s0_r s1_r s2_r s3_r c4_r vdd_reg gnd CLA4_REG_POST
+
+.control
+foreach vval 1.8 1.5 1.2 1.0 0.9 0.8 0.7 0.6
+  alterparam vdd_p = $vval
+  let vth = 0.5 * $vval
+  alterparam vth_p = $&vth
+  reset
+  tran 20p 70n
+  meas tran t_s3_hl  TRIG v(a0) val=$&vth rise=1 TARG v(s3_cp) val=$&vth fall=1
+  meas tran t_s3_lh  TRIG v(a0) val=$&vth fall=1 TARG v(s3_cp) val=$&vth rise=1
+  meas tran t_c4_lh  TRIG v(a0) val=$&vth rise=1 TARG v(c4_cp) val=$&vth rise=1
+  meas tran t_c4_hl  TRIG v(a0) val=$&vth fall=1 TARG v(c4_cp) val=$&vth fall=1
+  meas tran t_c2q_lh TRIG v(clk_d) val=$&vth rise=1 TARG v(q_d) val=$&vth rise=1 TD=9n
+  meas tran t_c2q_hl TRIG v(clk_d) val=$&vth rise=3 TARG v(q_d) val=$&vth fall=1
+  meas tran s3_at_45n find v(s3_r) at=45n
+  meas tran c4_at_45n find v(c4_r) at=45n
+  meas tran s3_at_65n find v(s3_r) at=65n
+  meas tran c4_at_65n find v(c4_r) at=65n
+  meas tran iavg_r AVG i(VDD_reg) FROM=5n TO=65n
+  let pavg_r = -$vval * iavg_r
+  echo "UV_RES VDD=$vval t_s3_hl=$&t_s3_hl t_s3_lh=$&t_s3_lh t_c4_lh=$&t_c4_lh t_c4_hl=$&t_c4_hl t_c2q_lh=$&t_c2q_lh t_c2q_hl=$&t_c2q_hl s3_45=$&s3_at_45n c4_45=$&c4_at_45n s3_65=$&s3_at_65n c4_65=$&c4_at_65n pavg_r=$&pavg_r"
+end
+.endc
+.end
