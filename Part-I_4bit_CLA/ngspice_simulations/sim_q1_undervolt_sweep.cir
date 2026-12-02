@@ -52,6 +52,14 @@ Vc0_r c0_r gnd {vdd_p}
 X_reg clk_r a0_r a1_r a2_r a3_r b0_r b1_r b2_r b3_r c0_r s0_r s1_r s2_r s3_r c4_r vdd_reg gnd CLA4_REG_POST
 
 .control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set color2 = red
+set color3 = blue
+set color4 = darkgreen
+set color5 = magenta
+set color6 = orange
 foreach vval 1.8 1.5 1.2 1.0 0.9 0.8 0.7 0.6
   alterparam vdd_p = $vval
   let vth = 0.5 * $vval
@@ -72,5 +80,7 @@ foreach vval 1.8 1.5 1.2 1.0 0.9 0.8 0.7 0.6
   let pavg_r = -$vval * iavg_r
   echo "UV_RES VDD=$vval t_s3_hl=$&t_s3_hl t_s3_lh=$&t_s3_lh t_c4_lh=$&t_c4_lh t_c4_hl=$&t_c4_hl t_c2q_lh=$&t_c2q_lh t_c2q_hl=$&t_c2q_hl s3_45=$&s3_at_45n c4_45=$&c4_at_45n s3_65=$&s3_at_65n c4_65=$&c4_at_65n pavg_r=$&pavg_r"
 end
+set curplottitle="Daksh-2025102066-Q1-Part11-Undervolt-Scaling"
+hardcopy ../plots/q1_undervolt_scaling.eps tran1.v(c4_cp)+8 tran3.v(c4_cp)+6 tran5.v(c4_cp)+4 tran7.v(c4_cp)+2 tran8.v(c4_cp)
 .endc
 .end

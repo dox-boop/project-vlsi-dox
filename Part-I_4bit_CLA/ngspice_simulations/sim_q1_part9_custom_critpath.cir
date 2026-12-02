@@ -40,6 +40,14 @@ X_post a0 a1 a2 a3 b0 b1 b2 b3 c0 s0_post s1_post s2_post s3_post c4_post vdd gn
 .tran 5p 8n
 
 .control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set color2 = red
+set color3 = blue
+set color4 = darkgreen
+set color5 = magenta
+set color6 = orange
 run
 
 * Pre-layout delays (A0 -> S0..S3, C4)
@@ -75,6 +83,7 @@ echo "=== POST-LAYOUT CUSTOM A0 CRITPATH ==="
 print post_a0_s0_hl post_a0_s1_hl post_a0_s2_hl post_a0_s3_hl post_a0_c4_lh
 print post_a0_s0_lh post_a0_s1_lh post_a0_s2_lh post_a0_s3_lh post_a0_c4_hl
 
-wrdata /tmp/q1_p9_custom_wave.txt v(a0) v(s0_post) v(s1_post) v(s2_post) v(s3_post) v(c4_post)
+set curplottitle="Daksh-2025102066-Q1-Part9-Custom-A0-CritPath"
+hardcopy ../plots/q1_p9_post_critpath.eps v(a0)+10 v(s0_post)+8 v(s1_post)+6 v(s2_post)+4 v(s3_post)+2 v(c4_post)
 .endc
 .end
